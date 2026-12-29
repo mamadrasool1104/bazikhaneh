@@ -1,0 +1,14 @@
+{
+  "name": "bazikhaneh",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler d1 migrations apply bazikhaneh-db --remote && wrangler deploy",
+    "catalog": "node tools/build-catalog.mjs",
+    "test": "node tests/games.test.cjs",
+    "test:api": "node tests/api.test.mjs"
+  },
+  "devDependencies": { "wrangler": "^4" }
+}

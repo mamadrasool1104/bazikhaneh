@@ -1,0 +1,18 @@
+name = "bazikhaneh"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+# پیش از هر اجرا/انتشار، فهرست بازی‌ها از روی پوشه‌ی public/games ساخته می‌شود
+[build]
+command = "node tools/build-catalog.mjs"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bazikhaneh-db"
+database_id = "PASTE-DATABASE-ID"   # خروجی «npx wrangler d1 create bazikhaneh-db»
+migrations_dir = "migrations"
